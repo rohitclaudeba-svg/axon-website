@@ -11,6 +11,7 @@ import { JsonLd } from "@/components/seo/JsonLd";
 import { getBlog } from "@/lib/blogs";
 import { buildMetadata } from "@/lib/seo";
 import { articleSchema } from "@/lib/schema";
+import { trimBlankHtml } from "@/lib/trimBlankHtml";
 
 // Blogs are admin-managed: a new one works at /blogs/<slug> without a rebuild.
 export const dynamic = "force-dynamic";
@@ -74,7 +75,7 @@ export default async function BlogDetailPage({ params }: { params: { slug: strin
 
             <div className="mx-auto mt-10 max-w-3xl">
               {/* The backend reduces this HTML to a small set of safe tags when the blog is saved. */}
-              <div className={contentClass} dangerouslySetInnerHTML={{ __html: blog.content }} />
+              <div className={contentClass} dangerouslySetInnerHTML={{ __html: trimBlankHtml(blog.content) }} />
             </div>
           </div>
         </Container>

@@ -9,6 +9,7 @@ import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/AnimatedRevea
 import { JsonLd } from "@/components/seo/JsonLd";
 import { faqPageSchema } from "@/lib/schema";
 import { cn } from "@/lib/cn";
+import { trimBlankHtml } from "@/lib/trimBlankHtml";
 import type {
   SubcategoryPageData,
   HeroSectionData,
@@ -25,13 +26,17 @@ import type {
 // editor — same trust level as any other CMS body content — so rendering the
 // stored HTML directly is safe here.
 const richTextClass =
-  "text-lg leading-relaxed text-navy/70 [&_p]:mb-4 [&_h2]:mb-2 [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-navy [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_a]:text-primary [&_a]:underline [&_strong]:font-semibold [&_strong]:text-navy";
+  "text-lg leading-relaxed text-navy/70 [&>:first-child]:!mt-0 [&>:last-child]:!mb-0 [&_p:empty]:hidden [&_p]:mb-4 [&_h2]:mb-2 [&_h2]:mt-6 [&_h2]:text-2xl [&_h2]:font-bold [&_h2]:text-navy [&_ul]:mb-4 [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5 [&_a]:text-primary [&_a]:underline [&_strong]:font-semibold [&_strong]:text-navy";
 
 function RichText({ html }: { html: string }) {
-  if (!html) return null;
+  const content = trimBlankHtml(html ?? "");
+  if (!content) return null;
   // eslint-disable-next-line react/no-danger
-  return <div className={richTextClass} dangerouslySetInnerHTML={{ __html: html }} />;
+  return <div className={richTextClass} dangerouslySetInnerHTML={{ __html: content }} />;
 }
+
+// Tighter than the site default: these pages stack many text sections.
+const sectionClass = "!py-10 sm:!py-12 lg:!py-14";
 
 // Beside an image when the admin has uploaded one; otherwise the text takes the full width.
 const splitClass = (hasImage: boolean) =>
@@ -84,7 +89,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
         if (section.type === "about") {
           const data = section.data as AboutSectionData;
           return (
-            <Section key={section.type} tone={tone}>
+            <Section key={section.type} tone={tone} className={sectionClass}>
               {data.imageUrl ? (
                 <div
                   className={`grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-14 ${
@@ -118,11 +123,11 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
         if (section.type === "how_it_helps") {
           const data = section.data as HowItHelpsSectionData;
           return (
-            <Section key={section.type} tone={tone}>
+            <Section key={section.type} tone={tone} className={sectionClass}>
               <div className={splitClass(Boolean(data.imageUrl))}>
                 <Reveal>
                   <h2 className="text-3xl font-bold text-navy">{data.heading}</h2>
-                  <div className="mt-4">
+                  <div className="mt-4 space-y-4">
                     <RichText html={data.content} />
                     {data.additionalContent && <RichText html={data.additionalContent} />}
                   </div>
@@ -143,7 +148,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
           const data = section.data as ApproachSectionData;
           const scrollable = data.items.length > 8;
           return (
-            <Section key={section.type} tone={tone}>
+            <Section key={section.type} tone={tone} className={sectionClass}>
               <SectionHeading eyebrow="Our Approach" title={data.heading} description={data.subtitle} align="left" />
               <StaggerGroup
                 className={cn(
@@ -164,7 +169,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
         if (section.type === "benefits") {
           const data = section.data as BenefitsSectionData;
           return (
-            <Section key={section.type} tone={tone}>
+            <Section key={section.type} tone={tone} className={sectionClass}>
               <div className={splitClass(Boolean(data.imageUrl))}>
                 <Reveal className={data.imageUrl ? "lg:order-2" : ""}>
                   <h2 className="text-3xl font-bold text-navy">{data.heading}</h2>
@@ -194,7 +199,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
         if (section.type === "why_choose_us") {
           const data = section.data as WhyChooseUsSectionData;
           return (
-            <Section key={section.type} tone={tone}>
+            <Section key={section.type} tone={tone} className={sectionClass}>
               <div
                 className={
                   data.imageUrl ? "grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-center lg:gap-14" : undefined
@@ -233,7 +238,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
           const items = data.items.filter((item) => item.enabled);
           if (items.length === 0) return null;
           return (
-            <Section key={section.type} tone={tone}>
+            <Section key={section.type} tone={tone} className={sectionClass}>
               <JsonLd data={faqPageSchema(items)} />
               <SectionHeading eyebrow="FAQs" title="Frequently asked questions" align="left" />
               <FaqAccordion items={items} />
