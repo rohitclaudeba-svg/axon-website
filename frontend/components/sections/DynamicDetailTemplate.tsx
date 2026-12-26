@@ -146,16 +146,10 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
 
         if (section.type === "approach") {
           const data = section.data as ApproachSectionData;
-          const scrollable = data.items.length > 8;
           return (
             <Section key={section.type} tone={tone} className={sectionClass}>
               <SectionHeading eyebrow="Our Approach" title={data.heading} description={data.subtitle} align="left" />
-              <StaggerGroup
-                className={cn(
-                  "grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2",
-                  scrollable && "scroll-thin max-h-[560px] overflow-y-auto pr-3"
-                )}
-              >
+              <StaggerGroup className="grid grid-cols-1 gap-x-10 gap-y-6 sm:grid-cols-2">
                 {data.items.map((item) => (
                   <StaggerItem key={item.id}>
                     <TitleDescriptionCheckItem item={item} />
@@ -240,7 +234,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
           return (
             <Section key={section.type} tone={tone} className={sectionClass}>
               <JsonLd data={faqPageSchema(items)} />
-              <SectionHeading eyebrow="FAQs" title="Frequently asked questions" align="left" />
+              <SectionHeading title="Frequently Asked Questions (FAQs)" align="left" />
               <FaqAccordion items={items} />
             </Section>
           );

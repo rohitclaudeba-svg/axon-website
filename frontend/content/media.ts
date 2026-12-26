@@ -32,16 +32,6 @@ export const media = {
     src: "https://images.pexels.com/photos/7108332/pexels-photo-7108332.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "A clinician consulting with a family in a calm, modern clinic room",
   },
-  approachImage: {
-    src: "https://images.pexels.com/photos/7176291/pexels-photo-7176291.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "A therapist taking notes on a clipboard while talking with a client",
-    focal: "center 30%",
-  },
-  whyChooseImage: {
-    src: "https://images.pexels.com/photos/5710927/pexels-photo-5710927.jpeg?auto=compress&cs=tinysrgb&w=1200",
-    alt: "A diverse group taking part in a supportive team discussion",
-    focal: "center 35%",
-  },
   teamImage: {
     src: "https://images.pexels.com/photos/9064316/pexels-photo-9064316.jpeg?auto=compress&cs=tinysrgb&w=1200",
     alt: "Three colleagues in a supportive discussion, reflecting mentorship and teamwork",

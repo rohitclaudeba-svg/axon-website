@@ -8,8 +8,6 @@ import { getAllBlogs } from "@/lib/blogs";
 const staticRoutes = [
   "",
   "/about",
-  "/about/approach",
-  "/about/why-choose-axon",
   "/our-team",
   "/services",
   "/rehabilitation",

@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { ArrowRight, Target, Eye, ClipboardList, ListChecks, Flag, TrendingUp, Users, Handshake } from "lucide-react";
+import { Target, Eye, ClipboardList, ListChecks, Flag, TrendingUp, Users, Handshake } from "lucide-react";
 import { PageHero } from "@/components/sections/PageHero";
 import { ServiceCard } from "@/components/sections/ServiceCard";
 import { ConditionGroups } from "@/components/sections/ConditionGroups";
@@ -55,24 +54,6 @@ const approachPoints = [
     icon: Handshake,
     title: "Collaboration Between Specialists",
     description: "Our therapists work together across specialities so care stays consistent and coordinated.",
-  },
-];
-
-const aboutLinks = [
-  {
-    href: "/about/approach",
-    title: "Our Approach",
-    description: "A closer look at how we build a personalised, multidisciplinary plan for every individual.",
-  },
-  {
-    href: "/about/why-choose-axon",
-    title: "Why Choose AXON",
-    description: "What makes AXON's coordinated model of care different.",
-  },
-  {
-    href: "/our-team",
-    title: "Our Team",
-    description: "Meet the therapists and specialists behind AXON's care.",
   },
 ];
 
@@ -188,27 +169,6 @@ export default async function AboutPage() {
       </Section>
 
       <WhyChooseAxon tone="tint" />
-
-      <Section>
-        <SectionHeading title="Explore more about AXON" />
-        <StaggerGroup className="grid grid-cols-1 gap-6 sm:grid-cols-3">
-          {aboutLinks.map((link) => (
-            <StaggerItem key={link.href}>
-              <Link
-                href={link.href}
-                className="group flex h-full flex-col rounded-2xl border border-navy/8 bg-white p-6 shadow-sm shadow-navy/5 transition-all duration-300 hover:-translate-y-1.5 hover:shadow-lg"
-              >
-                <h3 className="font-heading text-lg font-semibold text-navy">{link.title}</h3>
-                <p className="mt-2 flex-1 text-sm text-navy/65">{link.description}</p>
-                <span className="mt-5 inline-flex items-center gap-1.5 font-heading text-sm font-semibold text-primary">
-                  Read more
-                  <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" aria-hidden="true" />
-                </span>
-              </Link>
-            </StaggerItem>
-          ))}
-        </StaggerGroup>
-      </Section>
 
       <CTASection />
     </>

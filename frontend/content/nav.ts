@@ -28,8 +28,6 @@ export const footerProgramLinks: NavLink[] = [
 
 export const footerCompanyLinks: NavLink[] = [
   { label: "About Us", href: "/about" },
-  { label: "Our Approach", href: "/about/approach" },
-  { label: "Why Choose AXON", href: "/about/why-choose-axon" },
   { label: "Our Team", href: "/our-team" },
   { label: "Conditions We Support", href: "/conditions" },
   { label: "Gallery", href: "/gallery" },

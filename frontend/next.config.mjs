@@ -19,16 +19,28 @@ const renamedPages = {
   ],
 };
 
+// Pages that were removed, sent to the closest remaining page.
+const removedPages = {
+  "/about/approach": "/about",
+  "/about/why-choose-axon": "/about",
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   async redirects() {
-    return Object.entries(renamedPages).flatMap(([section, slugs]) =>
+    const renamed = Object.entries(renamedPages).flatMap(([section, slugs]) =>
       slugs.map((slug) => ({
         source: `/${section}/${slug}`,
         destination: `/${section}/${slug}-thiruvallur`,
         permanent: true,
       }))
     );
+    const removed = Object.entries(removedPages).map(([source, destination]) => ({
+      source,
+      destination,
+      permanent: true,
+    }));
+    return [...renamed, ...removed];
   },
   images: {
     remotePatterns: [
