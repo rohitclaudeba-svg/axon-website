@@ -33,6 +33,10 @@ function RichText({ html }: { html: string }) {
   return <div className={richTextClass} dangerouslySetInnerHTML={{ __html: html }} />;
 }
 
+// Beside an image when the admin has uploaded one; otherwise the text takes the full width.
+const splitClass = (hasImage: boolean) =>
+  hasImage ? "grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14" : undefined;
+
 function DotItem({ text }: { text: string }) {
   return (
     <div className="flex items-start gap-3">
@@ -115,7 +119,7 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
           const data = section.data as HowItHelpsSectionData;
           return (
             <Section key={section.type} tone={tone}>
-              <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14">
+              <div className={splitClass(Boolean(data.imageUrl))}>
                 <Reveal>
                   <h2 className="text-3xl font-bold text-navy">{data.heading}</h2>
                   <div className="mt-4">
@@ -161,11 +165,13 @@ export function DynamicDetailTemplate({ page, breadcrumbs }: { page: Subcategory
           const data = section.data as BenefitsSectionData;
           return (
             <Section key={section.type} tone={tone}>
-              <div className="grid grid-cols-1 gap-10 lg:grid-cols-2 lg:items-stretch lg:gap-14">
+              <div className={splitClass(Boolean(data.imageUrl))}>
                 <Reveal className={data.imageUrl ? "lg:order-2" : ""}>
                   <h2 className="text-3xl font-bold text-navy">{data.heading}</h2>
                   {data.description && <p className="mt-3 text-navy/65">{data.description}</p>}
-                  <StaggerGroup className="mt-6 space-y-3">
+                  <StaggerGroup
+                    className={cn("mt-6", data.imageUrl ? "space-y-3" : "grid grid-cols-1 gap-x-10 gap-y-3 md:grid-cols-2")}
+                  >
                     {data.items.map((item) => (
                       <StaggerItem key={item.id}>
                         <DotItem text={item.text} />
