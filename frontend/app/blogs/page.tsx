@@ -58,7 +58,7 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
   const { q, category, sort, page } = parseParams(searchParams);
   const filtered = Boolean(q || category);
 
-  // The newest blog is featured, and left out of the grid below it, unless the
+  // The newest blog is featured, and left out of the list below it, unless the
   // visitor has filtered or re-sorted the list.
   const isDefaultOrder = sort === DEFAULT_BLOG_SORT;
   const newest = filtered || !isDefaultOrder ? null : ((await getBlogs({ limit: 1 }))?.items[0] ?? null);
@@ -93,7 +93,7 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
           <div className="mt-10 sm:mt-12">
             <ListHeading eyebrow="Featured" title="Latest from AXON" />
             <Reveal>
-              <BlogCard blog={featured} featured />
+              <BlogCard blog={featured} featured priority />
             </Reveal>
           </div>
         )}
@@ -107,11 +107,11 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
             />
             <StaggerGroup
               key={blogListHref({ q, category, sort, page })}
-              className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3 lg:gap-8"
+              className="grid grid-cols-1 gap-6 lg:gap-8"
             >
-              {items.map((blog) => (
+              {items.map((blog, index) => (
                 <StaggerItem key={blog.id} className="min-w-0">
-                  <BlogCard blog={blog} />
+                  <BlogCard blog={blog} featured priority={!featured && index === 0} />
                 </StaggerItem>
               ))}
             </StaggerGroup>

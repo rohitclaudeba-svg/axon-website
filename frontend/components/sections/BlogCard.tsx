@@ -4,8 +4,15 @@ import { BlogImage } from "@/components/ui/BlogImage";
 import { formatBlogDate, type BlogSummary } from "@/lib/blogs";
 import { cn } from "@/lib/cn";
 
-/** `featured` lays the card out side by side on large screens. */
-export function BlogCard({ blog, featured = false }: { blog: BlogSummary; featured?: boolean }) {
+interface BlogCardProps {
+  blog: BlogSummary;
+  /** Lays the card out side by side on large screens. */
+  featured?: boolean;
+  /** Loads the image straight away — for a card visible when the page opens. */
+  priority?: boolean;
+}
+
+export function BlogCard({ blog, featured = false, priority = false }: BlogCardProps) {
   return (
     <Link
       href={`/blogs/${blog.slug}`}
@@ -23,7 +30,7 @@ export function BlogCard({ blog, featured = false }: { blog: BlogSummary; featur
       >
         <BlogImage
           blog={blog}
-          priority={featured}
+          priority={priority}
           sizes={
             featured ? "(min-width: 1024px) 50vw, 100vw" : "(min-width: 1024px) 33vw, (min-width: 640px) 50vw, 100vw"
           }
