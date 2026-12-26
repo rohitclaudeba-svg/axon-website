@@ -88,6 +88,7 @@ export function ProgramsOverview({ programs }: { programs: ProgramEntry[] }) {
                 fill
                 sizes="(min-width: 1024px) 22vw, 100vw"
                 className="object-cover"
+                style={{ objectPosition: image.focal }}
               />
             )}
           </div>

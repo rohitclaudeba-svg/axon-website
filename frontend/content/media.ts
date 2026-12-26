@@ -194,15 +194,30 @@ export const media = {
     },
   },
   /**
-   * Per-program overrides for the homepage "Rehabilitation Programs" card —
-   * falls back to programImages when a program has no override here, so most
-   * programs share their hero photo while a few get a distinct one.
+   * Homepage "Rehabilitation Programs" card images. The card's image box is tall
+   * and narrow on desktop, so these must be portrait photos — a landscape one
+   * gets cropped to a thin, blurry strip.
    */
   programOverviewImages: {
     "pediatric-rehabilitation-thiruvallur": {
-      src: "https://images.pexels.com/photos/6340559/pexels-photo-6340559.jpeg?auto=compress&cs=tinysrgb&w=900",
-      alt: "A child receiving a gentle, soothing foot massage during a therapy session",
-      focal: "center 40%",
+      src: "https://images.pexels.com/photos/8541878/pexels-photo-8541878.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      alt: "A therapist sitting on the floor with a young boy during a creative activity in a bright playroom",
+      focal: "center 60%",
+    },
+    "neurological-rehabilitation-thiruvallur": {
+      src: "https://images.pexels.com/photos/20860620/pexels-photo-20860620.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      alt: "A physiotherapist guiding a patient's arm movement on an exercise mat",
+      focal: "center 48%",
+    },
+    "orthopedic-musculoskeletal-rehabilitation-thiruvallur": {
+      src: "https://images.pexels.com/photos/20860614/pexels-photo-20860614.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      alt: "A physiotherapist examining a patient's foot and ankle in a clinic",
+      focal: "center 25%",
+    },
+    "geriatric-rehabilitation-thiruvallur": {
+      src: "https://images.pexels.com/photos/6975793/pexels-photo-6975793.jpeg?auto=compress&cs=tinysrgb&w=1000",
+      alt: "A smiling older woman being supported through a seated stretch",
+      focal: "center 26%",
     },
   },
   /** "How it helps" box images on each program's detail page. */
