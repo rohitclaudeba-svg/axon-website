@@ -6,7 +6,7 @@ import { BlogFilterBar } from "@/components/sections/BlogFilterBar";
 import { CTASection } from "@/components/sections/CTASection";
 import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
 import { Section } from "@/components/ui/Section";
-import { Reveal, StaggerGroup, StaggerItem } from "@/components/ui/AnimatedReveal";
+import { StaggerGroup, StaggerItem } from "@/components/ui/AnimatedReveal";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { blogListHref, DEFAULT_BLOG_SORT, parseBlogSort } from "@/lib/blogList";
 import { getBlogs } from "@/lib/blogs";
@@ -16,7 +16,7 @@ import { cn } from "@/lib/cn";
 
 type SearchParams = Record<string, string | string[] | undefined>;
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 5;
 const description =
   "Practical guidance on therapy, rehabilitation and child development from the team at AXON Multi-Rehabilitation Centre.";
 
@@ -42,28 +42,11 @@ export function generateMetadata({ searchParams }: { searchParams: SearchParams 
   });
 }
 
-function ListHeading({ eyebrow, title, note }: { eyebrow: string; title: string; note?: string }) {
-  return (
-    <div className="mb-6 flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-      <div>
-        <p className="font-heading text-sm font-semibold uppercase tracking-wide text-teal">{eyebrow}</p>
-        <h2 className="mt-1.5 text-2xl font-bold text-navy sm:text-3xl">{title}</h2>
-      </div>
-      {note && <p className="min-w-0 break-words text-sm text-navy/70">{note}</p>}
-    </div>
-  );
-}
-
 export default async function BlogsPage({ searchParams }: { searchParams: SearchParams }) {
   const { q, category, sort, page } = parseParams(searchParams);
   const filtered = Boolean(q || category);
 
-  // The newest blog is featured, and left out of the list below it, unless the
-  // visitor has filtered or re-sorted the list.
-  const isDefaultOrder = sort === DEFAULT_BLOG_SORT;
-  const newest = filtered || !isDefaultOrder ? null : ((await getBlogs({ limit: 1 }))?.items[0] ?? null);
-  const result = await getBlogs({ q, category, sort, page, limit: PAGE_SIZE, exclude: newest?.id });
-  const featured = page === 1 ? newest : null;
+  const result = await getBlogs({ q, category, sort, page, limit: PAGE_SIZE });
   const items = result?.items ?? [];
   const categories = result?.categories ?? [];
 
@@ -89,57 +72,47 @@ export default async function BlogsPage({ searchParams }: { searchParams: Search
           <BlogFilterBar categories={categories} q={q} category={category} sort={sort} />
         )}
 
-        {featured && (
-          <div className="mt-10 sm:mt-12">
-            <ListHeading eyebrow="Featured" title="Latest from AXON" />
-            <Reveal>
-              <BlogCard blog={featured} featured priority />
-            </Reveal>
-          </div>
-        )}
-
         {items.length > 0 ? (
-          <div className={featured ? "mt-14 sm:mt-16" : "mt-10 sm:mt-12"}>
-            <ListHeading
-              eyebrow={category || "Explore"}
-              title={isDefaultOrder ? "Latest Articles" : "All Articles"}
-              note={q ? `${result?.total} ${result?.total === 1 ? "result" : "results"} for “${q}”` : undefined}
-            />
+          <div className="mt-10 sm:mt-12">
+            <h2 className="sr-only">Articles</h2>
+            {q && (
+              <p className="mb-6 break-words text-sm text-navy/70">
+                {result?.total} {result?.total === 1 ? "result" : "results"} for “{q}”
+              </p>
+            )}
             <StaggerGroup
               key={blogListHref({ q, category, sort, page })}
               className="grid grid-cols-1 gap-6 lg:gap-8"
             >
               {items.map((blog, index) => (
                 <StaggerItem key={blog.id} className="min-w-0">
-                  <BlogCard blog={blog} featured priority={!featured && index === 0} />
+                  <BlogCard blog={blog} featured priority={index === 0} />
                 </StaggerItem>
               ))}
             </StaggerGroup>
           </div>
         ) : (
-          !featured && (
-            <div className="mt-10 rounded-2xl border border-navy/10 bg-white px-6 py-14 text-center shadow-sm shadow-navy/5">
-              {filtered && result && (
-                <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-light-blue text-primary">
-                  <SearchX className="h-6 w-6" aria-hidden="true" />
-                </span>
-              )}
-              <p className="font-heading text-lg font-semibold text-navy">
-                {!result
-                  ? "We couldn't load our blogs just now. Please try again in a moment."
-                  : filtered
-                    ? q
-                      ? `No blogs match “${q}”${category ? ` in ${category}` : ""}.`
-                      : `No blogs in ${category} yet.`
-                    : "Our first articles are on their way. Please check back soon."}
-              </p>
-              {filtered && (
-                <Link href="/blogs" className={cn(chipClass(false), "mt-5")}>
-                  View all blogs
-                </Link>
-              )}
-            </div>
-          )
+          <div className="mt-10 rounded-2xl border border-navy/10 bg-white px-6 py-14 text-center shadow-sm shadow-navy/5">
+            {filtered && result && (
+              <span className="mx-auto mb-5 flex h-14 w-14 items-center justify-center rounded-full bg-light-blue text-primary">
+                <SearchX className="h-6 w-6" aria-hidden="true" />
+              </span>
+            )}
+            <p className="font-heading text-lg font-semibold text-navy">
+              {!result
+                ? "We couldn't load our blogs just now. Please try again in a moment."
+                : filtered
+                  ? q
+                    ? `No blogs match “${q}”${category ? ` in ${category}` : ""}.`
+                    : `No blogs in ${category} yet.`
+                  : "Our first articles are on their way. Please check back soon."}
+            </p>
+            {filtered && (
+              <Link href="/blogs" className={cn(chipClass(false), "mt-5")}>
+                View all blogs
+              </Link>
+            )}
+          </div>
         )}
 
         {result && result.pageCount > 1 && (
