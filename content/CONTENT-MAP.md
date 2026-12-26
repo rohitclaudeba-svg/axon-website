@@ -13,10 +13,10 @@ the source of truth rather than duplicating the copy.
 | `/about/why-choose-axon` | Compare/decide | Why choose AXON | `app/about/why-choose-axon/page.tsx` | "A coordinated care team, not a checklist of services" | WebPage |
 | `/our-team` | Find a specialist, build trust | AXON team | `app/our-team/page.tsx` | "Experienced specialists, working as one team" | WebPage |
 | `/services` | Browse services | Therapy services | `app/services/page.tsx` | "Therapy services designed around you" | WebPage |
-| `/services/speech-therapy` | Service research | Speech therapy | `content/services.ts` | Service name | Service, BreadcrumbList |
-| `/services/occupational-therapy` | Service research | Occupational therapy | `content/services.ts` | Service name | Service, BreadcrumbList |
-| `/services/physiotherapy` | Service research | Physiotherapy | `content/services.ts` | Service name | Service, BreadcrumbList |
-| `/services/special-education` | Service research | Special education | `content/services.ts` | Service name | Service, BreadcrumbList |
+| `/services/speech-therapy-thiruvallur` | Service research | Speech therapy | `content/services.ts` | Service name | Service, BreadcrumbList |
+| `/services/occupational-therapy-thiruvallur` | Service research | Occupational therapy | `content/services.ts` | Service name | Service, BreadcrumbList |
+| `/services/physiotherapy-thiruvallur` | Service research | Physiotherapy | `content/services.ts` | Service name | Service, BreadcrumbList |
+| `/services/special-education-thiruvallur` | Service research | Special education | `content/services.ts` | Service name | Service, BreadcrumbList |
 | `/rehabilitation` | Browse programs | Rehabilitation programs | `app/rehabilitation/page.tsx` | "Coordinated care for every stage of life" | WebPage |
 | `/rehabilitation/pediatric` | Program research | Pediatric rehabilitation | `content/programs.ts` | Program name | Service, BreadcrumbList |
 | `/rehabilitation/neurological` | Program research | Neurological rehabilitation | `content/programs.ts` | Program name | Service, BreadcrumbList |

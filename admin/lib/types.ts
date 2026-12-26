@@ -304,3 +304,49 @@ export interface EmailTemplatesResponse {
   recipients: string[];
   templates: EmailTemplateDto[];
 }
+
+// Mirrors backend/src/lib/blogCategories.ts — update both together.
+export const BLOG_CATEGORIES = [
+  "Speech Therapy",
+  "Occupational Therapy",
+  "Physiotherapy",
+  "Special Education",
+  "Behavioral Therapy",
+  "Child Development",
+  "Rehabilitation",
+  "Parent Guidance",
+  "Health & Wellness",
+  "AXON News",
+] as const;
+
+export type BlogStatus = "draft" | "published";
+
+export interface BlogSummaryDto {
+  id: number;
+  slug: string;
+  title: string;
+  category: string;
+  shortDescription: string;
+  imageUrl: string | null;
+  mobileImageUrl: string | null;
+  imageAlt: string;
+  authorName: string;
+  publishDate: string | null;
+  status: BlogStatus;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface BlogDto extends BlogSummaryDto {
+  content: string;
+  seoTitle: string;
+  seoDescription: string;
+  readingMinutes: number;
+}
+
+export interface BlogPage {
+  items: BlogSummaryDto[];
+  page: number;
+  pageCount: number;
+  total: number;
+}

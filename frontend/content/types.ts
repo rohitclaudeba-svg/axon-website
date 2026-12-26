@@ -23,6 +23,9 @@ export type IconName =
   | "progress"
   | "gallery"
   | "testimonials"
+  | "blog"
+  | "about"
+  | "contact"
   | "briefcase";
 
 export interface SeoMeta {

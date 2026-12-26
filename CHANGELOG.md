@@ -1,5 +1,12 @@
 # Changelog
 
+## Unreleased — Blogs
+
+- Added the Blogs module: admin list and form (drafts, preview, publish), `blogs` table
+  (migration 023), `/api/blogs`, and the public `/blogs` and `/blogs/[slug]` pages with
+  Article structured data and sitemap entries.
+- Blog images are resized and converted to WebP on upload; article HTML is sanitised on save.
+
 ## Unreleased — Phase 1: Public Website Foundation
 
 - Scaffolded the repository: `frontend/` (Next.js 14 + TypeScript + Tailwind

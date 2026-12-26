@@ -40,10 +40,20 @@ const programIconBySlug: Record<string, IconName> = Object.fromEntries(
   programs.map((program) => [program.slug, program.icon])
 );
 
+// Blogs has its own admin module rather than a category, and shares the Media menu.
+const blogsItem: NavDropdownItem = { label: "Blogs", href: "/blogs", icon: "blog" };
+
 const mediaItems: NavDropdownItem[] = [
+  blogsItem,
   { label: "Gallery", href: "/gallery", icon: "gallery" },
   { label: "Testimonials", href: "/testimonials", icon: "testimonials" },
 ];
+
+// Parent categories shown together under one "About AXON" menu, in this order,
+// rather than as top-level items.
+const ABOUT_MENU_LABEL = "About AXON";
+const aboutMenuIcons: Record<string, IconName> = { "about-us": "about", contact: "contact", career: "briefcase" };
+const aboutMenuSlugs = Object.keys(aboutMenuIcons);
 
 // Conditions is its own parent category (so its hero banner stays
 // admin-manageable), but in the menu it sits at the end of the Rehabilitation
@@ -67,6 +77,11 @@ const staticDropdownItemsByHref: Record<string, NavDropdownItem[]> = {
     conditionsItem(),
   ],
   "/gallery": mediaItems,
+  "/about": [
+    { label: "About Us", href: "/about", icon: "about" },
+    { label: "Contact", href: "/contact", icon: "contact" },
+    { label: "Careers", href: "/careers", icon: "briefcase" },
+  ],
 };
 
 interface CategoryChild {
@@ -88,24 +103,42 @@ function buildNavFromCategories(categories: CategoryParent[]): {
   const conditions = categories.find((parent) => parent.slug === "conditions");
   const hasRehabilitation = categories.some((parent) => parent.slug === "rehabilitation");
 
+  const aboutItems: NavDropdownItem[] = aboutMenuSlugs.flatMap((slug) => {
+    const parent = categories.find((category) => category.slug === slug);
+    if (!parent) return [];
+    return [
+      { label: parent.name, href: knownParentHrefs[slug], icon: aboutMenuIcons[slug] },
+      ...parent.children.map((child) => ({ label: child.name, href: `${knownParentHrefs[slug]}/${child.slug}` })),
+    ];
+  });
+  const addAboutMenu = () => {
+    if (aboutItems.length === 0) return;
+    nav.push({ label: ABOUT_MENU_LABEL, href: aboutItems[0].href });
+    dropdowns[aboutItems[0].href] = aboutItems;
+  };
+
   for (const parent of categories) {
+    // Grouped into the About AXON menu, which goes right after Media.
+    if (aboutMenuSlugs.includes(parent.slug)) continue;
+
     // Nested under Rehabilitation below, unless there's no Rehabilitation menu to put it in.
     if (parent.slug === "conditions" && hasRehabilitation) continue;
 
     const href = knownParentHrefs[parent.slug] ?? `/${parent.slug}`;
-    nav.push({ label: parent.name, href });
+    nav.push({ label: parent.slug === "media" ? `Blogs & ${parent.name}` : parent.name, href });
 
     if (parent.slug === "media") {
-      // Media's dropdown is fixed site features (Gallery/Testimonials), not
+      // Media's dropdown is fixed site features (Blogs/Gallery/Testimonials), not
       // open-ended admin content, unless the admin explicitly adds subcategories.
       if (parent.children.length > 0) {
-        dropdowns[href] = parent.children.map((child) => ({
-          label: child.name,
-          href: `${href}/${child.slug}`,
-        }));
+        dropdowns[href] = [
+          blogsItem,
+          ...parent.children.map((child) => ({ label: child.name, href: `${href}/${child.slug}` })),
+        ];
       } else {
         dropdowns[href] = mediaItems;
       }
+      addAboutMenu();
       continue;
     }
 
@@ -118,6 +151,8 @@ function buildNavFromCategories(categories: CategoryParent[]): {
       }));
     }
   }
+
+  if (!categories.some((parent) => parent.slug === "media")) addAboutMenu();
 
   if (conditions && hasRehabilitation) {
     dropdowns["/rehabilitation"] = [...(dropdowns["/rehabilitation"] ?? []), conditionsItem(conditions.name)];

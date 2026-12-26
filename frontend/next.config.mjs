@@ -1,5 +1,35 @@
+// These pages were renamed to end in "-thiruvallur". Search results and shared
+// links still use the old URLs, so keep sending them to the new ones.
+const renamedPages = {
+  services: [
+    "speech-therapy",
+    "occupational-therapy",
+    "physiotherapy",
+    "special-education",
+    "behavioral-therapy",
+    "social-communication-groups",
+    "school-readiness",
+    "play-groups",
+  ],
+  rehabilitation: [
+    "pediatric-rehabilitation",
+    "neurological-rehabilitation",
+    "orthopedic-musculoskeletal-rehabilitation",
+    "geriatric-rehabilitation",
+  ],
+};
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  async redirects() {
+    return Object.entries(renamedPages).flatMap(([section, slugs]) =>
+      slugs.map((slug) => ({
+        source: `/${section}/${slug}`,
+        destination: `/${section}/${slug}-thiruvallur`,
+        permanent: true,
+      }))
+    );
+  },
   images: {
     remotePatterns: [
       {

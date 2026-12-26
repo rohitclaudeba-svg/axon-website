@@ -2,7 +2,7 @@ import type { ProgramEntry } from "./types";
 
 export const programs: ProgramEntry[] = [
   {
-    slug: "pediatric-rehabilitation",
+    slug: "pediatric-rehabilitation-thiruvallur",
     name: "Pediatric Rehabilitation",
     shortDescription: "Multidisciplinary support for children's development and growth.",
     icon: "pediatric",
@@ -88,7 +88,7 @@ export const programs: ProgramEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will arrange an initial assessment.",
       },
     ],
-    relatedServiceSlugs: ["speech-therapy", "occupational-therapy", "special-education"],
+    relatedServiceSlugs: ["speech-therapy-thiruvallur", "occupational-therapy-thiruvallur", "special-education-thiruvallur"],
     relatedConditionGroupSlugs: ["developmental-and-learning"],
     seo: {
       title: "Pediatric Rehabilitation",
@@ -97,7 +97,7 @@ export const programs: ProgramEntry[] = [
     },
   },
   {
-    slug: "neurological-rehabilitation",
+    slug: "neurological-rehabilitation-thiruvallur",
     name: "Neurological Rehabilitation",
     shortDescription: "Structured recovery support after stroke and neurological conditions.",
     icon: "neurological",
@@ -183,7 +183,7 @@ export const programs: ProgramEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will arrange an initial assessment.",
       },
     ],
-    relatedServiceSlugs: ["physiotherapy", "occupational-therapy", "speech-therapy"],
+    relatedServiceSlugs: ["physiotherapy-thiruvallur", "occupational-therapy-thiruvallur", "speech-therapy-thiruvallur"],
     relatedConditionGroupSlugs: ["neurological"],
     seo: {
       title: "Neurological Rehabilitation",
@@ -192,7 +192,7 @@ export const programs: ProgramEntry[] = [
     },
   },
   {
-    slug: "orthopedic-musculoskeletal-rehabilitation",
+    slug: "orthopedic-musculoskeletal-rehabilitation-thiruvallur",
     name: "Orthopedic & Musculoskeletal Rehabilitation",
     shortDescription: "Recovery support for fractures, injuries and post-surgical care.",
     icon: "orthopedic",
@@ -278,7 +278,7 @@ export const programs: ProgramEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will help confirm your plan.",
       },
     ],
-    relatedServiceSlugs: ["physiotherapy"],
+    relatedServiceSlugs: ["physiotherapy-thiruvallur"],
     relatedConditionGroupSlugs: ["orthopedic-and-musculoskeletal"],
     seo: {
       title: "Orthopedic & Musculoskeletal Rehabilitation",
@@ -287,7 +287,7 @@ export const programs: ProgramEntry[] = [
     },
   },
   {
-    slug: "geriatric-rehabilitation",
+    slug: "geriatric-rehabilitation-thiruvallur",
     name: "Geriatric Rehabilitation",
     shortDescription: "Supporting independence, balance and function in older adults.",
     icon: "geriatric",
@@ -372,7 +372,7 @@ export const programs: ProgramEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will help guide you through the process.",
       },
     ],
-    relatedServiceSlugs: ["physiotherapy", "occupational-therapy"],
+    relatedServiceSlugs: ["physiotherapy-thiruvallur", "occupational-therapy-thiruvallur"],
     relatedConditionGroupSlugs: ["geriatric"],
     seo: {
       title: "Geriatric Rehabilitation",

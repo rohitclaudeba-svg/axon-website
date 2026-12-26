@@ -7,6 +7,8 @@ interface BuildMetadataInput {
   path: string;
   ogImage?: string;
   noIndex?: boolean;
+  /** Marks the page as an article (blog posts) and adds its dates and author to the OG tags. */
+  article?: { publishedTime?: string; modifiedTime?: string; author: string };
 }
 
 /**
@@ -20,6 +22,7 @@ export function buildMetadata({
   path,
   ogImage = "/brand/axon-logo.png",
   noIndex = false,
+  article,
 }: BuildMetadataInput): Metadata {
   const url = new URL(path, nap.siteUrl).toString();
 
@@ -36,7 +39,14 @@ export function buildMetadata({
       siteName: nap.brandName,
       images: [{ url: ogImage }],
       locale: "en_IN",
-      type: "website",
+      ...(article
+        ? {
+            type: "article",
+            publishedTime: article.publishedTime,
+            modifiedTime: article.modifiedTime,
+            authors: [article.author],
+          }
+        : { type: "website" }),
     },
     twitter: {
       card: "summary_large_image",

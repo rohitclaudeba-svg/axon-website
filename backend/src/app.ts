@@ -16,11 +16,14 @@ import { careerOpeningsRouter } from "./routes/careerOpenings.routes";
 import { siteSettingsRouter } from "./routes/siteSettings.routes";
 import { emailTemplatesRouter } from "./routes/emailTemplates.routes";
 import { pageVisibilityRouter } from "./routes/pageVisibility.routes";
+import { blogsRouter } from "./routes/blogs.routes";
 import { errorHandler, notFoundHandler } from "./middleware/errorHandler";
 
 export const app = express();
 
 app.use(cors({ origin: corsOrigins }));
+// Long articles exceed the default 100kb body limit used everywhere else.
+app.use("/api/blogs", express.json({ limit: "2mb" }));
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
@@ -41,6 +44,7 @@ app.get("/robots.txt", (_req, res) => {
 app.use("/uploads/gallery", express.static(path.resolve(__dirname, "../uploads/gallery")));
 app.use("/uploads/founders", express.static(path.resolve(__dirname, "../uploads/founders")));
 app.use("/uploads/subcategory-pages", express.static(path.resolve(__dirname, "../uploads/subcategory-pages")));
+app.use("/uploads/blogs", express.static(path.resolve(__dirname, "../uploads/blogs")));
 
 app.use("/api", healthRouter);
 app.use("/api", authRouter);
@@ -56,6 +60,7 @@ app.use("/api", careerOpeningsRouter);
 app.use("/api", siteSettingsRouter);
 app.use("/api", emailTemplatesRouter);
 app.use("/api", pageVisibilityRouter);
+app.use("/api", blogsRouter);
 
 app.use(notFoundHandler);
 app.use(errorHandler);

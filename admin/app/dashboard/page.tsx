@@ -36,6 +36,13 @@ export default function DashboardHome() {
           <p className="mt-1 text-sm text-slate-500">Manage the full page content for each subcategory.</p>
         </Link>
         <Link
+          href="/dashboard/blogs"
+          className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
+        >
+          <p className="font-semibold text-slate-900">Blogs</p>
+          <p className="mt-1 text-sm text-slate-500">Write, publish and manage articles on the Blogs page.</p>
+        </Link>
+        <Link
           href="/dashboard/founders"
           className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow hover:shadow-md"
         >

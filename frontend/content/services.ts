@@ -2,7 +2,7 @@ import type { ServiceEntry } from "./types";
 
 export const services: ServiceEntry[] = [
   {
-    slug: "speech-therapy",
+    slug: "speech-therapy-thiruvallur",
     name: "Speech Therapy",
     shortDescription: "Support for communication, language and swallowing difficulties.",
     icon: "speech",
@@ -88,8 +88,8 @@ export const services: ServiceEntry[] = [
         answer: "You can book an appointment through our website or by phone, and our team will help match you with the right speech therapist.",
       },
     ],
-    relatedServiceSlugs: ["occupational-therapy", "special-education"],
-    relatedProgramSlugs: ["pediatric-rehabilitation", "neurological-rehabilitation"],
+    relatedServiceSlugs: ["occupational-therapy-thiruvallur", "special-education-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur", "neurological-rehabilitation-thiruvallur"],
     seo: {
       title: "Speech Therapy",
       description:
@@ -97,7 +97,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "occupational-therapy",
+    slug: "occupational-therapy-thiruvallur",
     name: "Occupational Therapy",
     shortDescription: "Building everyday skills for independence at home, school and work.",
     icon: "occupational",
@@ -183,8 +183,8 @@ export const services: ServiceEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will help coordinate the right plan for you.",
       },
     ],
-    relatedServiceSlugs: ["speech-therapy", "physiotherapy"],
-    relatedProgramSlugs: ["pediatric-rehabilitation", "geriatric-rehabilitation"],
+    relatedServiceSlugs: ["speech-therapy-thiruvallur", "physiotherapy-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur", "geriatric-rehabilitation-thiruvallur"],
     seo: {
       title: "Occupational Therapy",
       description:
@@ -192,7 +192,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "physiotherapy",
+    slug: "physiotherapy-thiruvallur",
     name: "Physiotherapy",
     shortDescription: "Movement, strength and pain management for injury and recovery.",
     icon: "physiotherapy",
@@ -278,8 +278,8 @@ export const services: ServiceEntry[] = [
         answer: "You can request an appointment through our website or by phone, and our team will confirm a time with the right therapist.",
       },
     ],
-    relatedServiceSlugs: ["occupational-therapy"],
-    relatedProgramSlugs: ["orthopedic-musculoskeletal-rehabilitation", "geriatric-rehabilitation"],
+    relatedServiceSlugs: ["occupational-therapy-thiruvallur"],
+    relatedProgramSlugs: ["orthopedic-musculoskeletal-rehabilitation-thiruvallur", "geriatric-rehabilitation-thiruvallur"],
     seo: {
       title: "Physiotherapy",
       description:
@@ -287,7 +287,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "special-education",
+    slug: "special-education-thiruvallur",
     name: "Special Education",
     shortDescription: "Individualised learning support for children with learning differences.",
     icon: "special-education",
@@ -371,8 +371,8 @@ export const services: ServiceEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will guide you through the assessment process.",
       },
     ],
-    relatedServiceSlugs: ["speech-therapy", "occupational-therapy"],
-    relatedProgramSlugs: ["pediatric-rehabilitation"],
+    relatedServiceSlugs: ["speech-therapy-thiruvallur", "occupational-therapy-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur"],
     seo: {
       title: "Special Education",
       description:
@@ -380,7 +380,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "behavioral-therapy",
+    slug: "behavioral-therapy-thiruvallur",
     name: "Behavioral Therapy",
     shortDescription: "Positive, structured support for behaviour, focus and emotional regulation.",
     icon: "behavioral-therapy",
@@ -543,8 +543,8 @@ export const services: ServiceEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will arrange an initial assessment.",
       },
     ],
-    relatedServiceSlugs: ["special-education", "occupational-therapy"],
-    relatedProgramSlugs: ["pediatric-rehabilitation"],
+    relatedServiceSlugs: ["special-education-thiruvallur", "occupational-therapy-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur"],
     seo: {
       title: "Behavioral Therapy",
       description:
@@ -552,7 +552,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "social-communication-groups",
+    slug: "social-communication-groups-thiruvallur",
     name: "Social & Communication Groups",
     shortDescription: "Guided group sessions that build social confidence and communication skills.",
     icon: "social-groups",
@@ -621,8 +621,8 @@ export const services: ServiceEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will guide you through assessment and group placement.",
       },
     ],
-    relatedServiceSlugs: ["speech-therapy", "special-education"],
-    relatedProgramSlugs: ["pediatric-rehabilitation"],
+    relatedServiceSlugs: ["speech-therapy-thiruvallur", "special-education-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur"],
     seo: {
       title: "Social & Communication Groups",
       description:
@@ -630,7 +630,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "school-readiness",
+    slug: "school-readiness-thiruvallur",
     name: "School Readiness",
     shortDescription: "Preparing children with the skills and confidence to thrive at school.",
     icon: "school-readiness",
@@ -699,8 +699,8 @@ export const services: ServiceEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will arrange an initial assessment.",
       },
     ],
-    relatedServiceSlugs: ["special-education", "occupational-therapy"],
-    relatedProgramSlugs: ["pediatric-rehabilitation"],
+    relatedServiceSlugs: ["special-education-thiruvallur", "occupational-therapy-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur"],
     seo: {
       title: "School Readiness",
       description:
@@ -708,7 +708,7 @@ export const services: ServiceEntry[] = [
     },
   },
   {
-    slug: "play-groups",
+    slug: "play-groups-thiruvallur",
     name: "Play Groups",
     shortDescription: "Guided group play sessions that build developmental and social skills.",
     icon: "play-groups",
@@ -772,8 +772,8 @@ export const services: ServiceEntry[] = [
         answer: "Book an appointment through our website or by phone, and our team will guide you through a short developmental screening and group placement.",
       },
     ],
-    relatedServiceSlugs: ["occupational-therapy", "speech-therapy"],
-    relatedProgramSlugs: ["pediatric-rehabilitation"],
+    relatedServiceSlugs: ["occupational-therapy-thiruvallur", "speech-therapy-thiruvallur"],
+    relatedProgramSlugs: ["pediatric-rehabilitation-thiruvallur"],
     seo: {
       title: "Play Groups",
       description:

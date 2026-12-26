@@ -12,6 +12,7 @@ export function ImageUploadField({
   onChange,
   dimensionHint,
   aspectRatio,
+  uploadPath = "/api/subcategory-pages/upload-image",
 }: {
   label: string;
   value: string | null;
@@ -20,6 +21,8 @@ export function ImageUploadField({
   dimensionHint?: string;
   /** Width ÷ height the uploaded image must be cropped to before upload, e.g. 1920/600. Omit to skip cropping. */
   aspectRatio?: number;
+  /** API route the image is posted to; must respond with { data: { url } }. */
+  uploadPath?: string;
 }) {
   const fileInputRef = useRef<HTMLInputElement>(null);
   const [uploading, setUploading] = useState(false);
@@ -38,7 +41,7 @@ export function ImageUploadField({
       const formData = new FormData();
       formData.append("image", file);
       const result = await apiClient.post<{ ok: true; data: { url: string } }>(
-        "/api/subcategory-pages/upload-image",
+        uploadPath,
         formData
       );
       onChange(result.data.url);
@@ -97,7 +100,7 @@ export function ImageUploadField({
         </div>
       )}
       <div className="flex items-center gap-3">
-        <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileSelected} className="text-sm" />
+        <input ref={fileInputRef} type="file" accept="image/*" onChange={onFileSelected} className="min-w-0 text-sm" />
         {uploading && <span className="text-xs text-slate-500">Uploading…</span>}
         {value && (
           <button

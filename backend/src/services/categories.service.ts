@@ -45,8 +45,13 @@ function slugify(name: string): string {
     .slice(0, 150) || "category";
 }
 
-async function uniqueSlug(name: string): Promise<string> {
-  const base = slugify(name);
+// Service and rehabilitation page URLs all end in the town, for local search.
+const LOCAL_PARENT_SLUGS = new Set(["services", "rehabilitation"]);
+const TOWN = "thiruvallur";
+
+async function uniqueSlug(name: string, parentSlug?: string): Promise<string> {
+  let base = slugify(name);
+  if (parentSlug && LOCAL_PARENT_SLUGS.has(parentSlug) && !base.includes(TOWN)) base = `${base}-${TOWN}`;
   let candidate = base;
   let suffix = 2;
   while (await findCategoryBySlug(candidate)) {
@@ -79,13 +84,15 @@ export async function getCategory(id: number): Promise<CategoryDto | null> {
 }
 
 export async function createCategory(data: { name: string; parentId: number | null }): Promise<CategoryDto> {
+  let parentSlug: string | undefined;
   if (data.parentId !== null) {
     const parent = await findCategoryById(data.parentId);
     if (!parent) throw new CategoryError("Selected parent category was not found.");
     if (parent.parent_id !== null) throw new CategoryError("Subcategories can only be created under a parent category.");
+    parentSlug = parent.slug;
   }
 
-  const slug = await uniqueSlug(data.name);
+  const slug = await uniqueSlug(data.name, parentSlug);
   const id = await insertCategory({ name: data.name, slug, parentId: data.parentId });
   const row = await findCategoryById(id);
   if (!row) throw new Error("Failed to load newly created category");

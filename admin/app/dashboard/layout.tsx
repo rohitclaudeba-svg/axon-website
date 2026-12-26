@@ -13,6 +13,7 @@ const navItems: NavItem[] = [
   { kind: "link", label: "Dashboard", href: "/dashboard" },
   { kind: "link", label: "Site Settings", href: "/dashboard/settings" },
   { kind: "link", label: "Email Notifications", href: "/dashboard/email-templates" },
+  { kind: "link", label: "Blogs", href: "/dashboard/blogs" },
   {
     kind: "group",
     label: "Category Management",
@@ -88,7 +89,7 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
       <nav className="mt-6 flex flex-col gap-1">
         {navItems.map((item) => {
           if (item.kind === "link") {
-            const active = pathname === item.href;
+            const active = pathname === item.href || (item.href !== "/dashboard" && pathname.startsWith(`${item.href}/`));
             return (
               <Link key={item.href} href={item.href} onClick={() => setMenuOpen(false)} className={linkClasses(active)}>
                 {item.label}

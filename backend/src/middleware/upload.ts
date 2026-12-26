@@ -12,6 +12,9 @@ fs.mkdirSync(foundersDir, { recursive: true });
 const subcategoryPagesDir = path.resolve(__dirname, "../../uploads/subcategory-pages");
 fs.mkdirSync(subcategoryPagesDir, { recursive: true });
 
+const blogsDir = path.resolve(__dirname, "../../uploads/blogs");
+fs.mkdirSync(blogsDir, { recursive: true });
+
 // Resumes/certificates carry PII — kept out of any publicly-served uploads
 // directory and only ever readable through the admin-authenticated download
 // route (see careerApplications.routes.ts), unlike the image dirs above.
@@ -79,6 +82,13 @@ export const uploadSubcategoryPageImage = multer({
   fileFilter: imageFileFilter,
 }).single("image");
 
+// Kept in memory — blogs.service.ts optimises the image before writing it to disk.
+export const uploadBlogImage = multer({
+  storage: multer.memoryStorage(),
+  limits: { fileSize: MAX_IMAGE_SIZE_BYTES },
+  fileFilter: imageFileFilter,
+}).single("image");
+
 const documentMimeTypes = new Set([
   "application/pdf",
   "application/msword",
@@ -119,4 +129,4 @@ export const uploadCareerApplicationFiles = multer({
   { name: "certificates", maxCount: 10 },
 ]);
 
-export { galleryDir, foundersDir, subcategoryPagesDir, careerApplicationsDir };
+export { galleryDir, foundersDir, subcategoryPagesDir, blogsDir, careerApplicationsDir };

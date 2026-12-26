@@ -1,7 +1,8 @@
 import type { Metadata } from "next";
 import { GalleryGrid } from "@/components/sections/GalleryGrid";
 import { CTASection } from "@/components/sections/CTASection";
-import { Section, SectionHeading } from "@/components/ui/Section";
+import { Breadcrumbs } from "@/components/ui/Breadcrumbs";
+import { Section } from "@/components/ui/Section";
 import { JsonLd } from "@/components/seo/JsonLd";
 import { buildMetadata } from "@/lib/seo";
 import { webPageSchema } from "@/lib/schema";
@@ -24,13 +25,18 @@ export default function GalleryPage() {
           path: "/gallery",
         })}
       />
-      <Section className="!pt-8 sm:!pt-12">
-        <SectionHeading
-          eyebrow="Gallery"
-          title="A look inside AXON"
-          description="A look at our centre, our team and our therapy spaces."
+      <Section className="!pt-8 sm:!pt-10">
+        <Breadcrumbs items={[{ name: "Gallery", path: "/gallery" }]} />
+        <GalleryGrid
+          heading={
+            <>
+              <h1 className="text-3xl font-bold text-navy sm:text-4xl">A look inside AXON</h1>
+              <p className="mt-2 text-base text-navy/70 sm:text-lg">
+                A look at our centre, our team and our therapy spaces.
+              </p>
+            </>
+          }
         />
-        <GalleryGrid />
       </Section>
       <CTASection />
     </>

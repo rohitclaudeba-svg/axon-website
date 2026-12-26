@@ -17,6 +17,9 @@ import {
   Blocks,
   Image,
   Quote,
+  Newspaper,
+  Info,
+  Phone,
   Briefcase,
   type LucideIcon,
 } from "lucide-react";
@@ -41,6 +44,9 @@ export const iconMap: Record<IconName, LucideIcon> = {
   progress: TrendingUp,
   gallery: Image,
   testimonials: Quote,
+  blog: Newspaper,
+  about: Info,
+  contact: Phone,
   briefcase: Briefcase,
 };
 

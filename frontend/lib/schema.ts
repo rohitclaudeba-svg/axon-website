@@ -78,6 +78,40 @@ export function serviceSchema(entry: { name: string; heroSummary: string }, path
   };
 }
 
+export function articleSchema(
+  blog: {
+    title: string;
+    shortDescription: string;
+    imageUrl: string | null;
+    category: string;
+    authorName: string;
+    publishDate: string | null;
+    updatedAt: string;
+  },
+  path: string
+) {
+  const url = new URL(path, nap.siteUrl).toString();
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    headline: blog.title,
+    description: blog.shortDescription,
+    image: blog.imageUrl ? [blog.imageUrl] : undefined,
+    articleSection: blog.category,
+    datePublished: blog.publishDate ?? undefined,
+    dateModified: blog.updatedAt,
+    author: { "@type": "Person", name: blog.authorName },
+    publisher: {
+      "@type": "Organization",
+      name: nap.brandName,
+      url: nap.siteUrl,
+      logo: { "@type": "ImageObject", url: new URL("/brand/axon-logo.png", nap.siteUrl).toString() },
+    },
+    mainEntityOfPage: { "@type": "WebPage", "@id": url },
+    url,
+  };
+}
+
 export function breadcrumbSchema(items: { name: string; path: string }[]) {
   return {
     "@context": "https://schema.org",
